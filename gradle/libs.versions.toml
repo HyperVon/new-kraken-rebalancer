@@ -11,7 +11,7 @@ kotlinCssJvm = "2026.11.4"
 logback = "1.6.8"
 jacksonBom = "2.22.4"
 kotest = "6.2.7"
-mockk = "1.14.12"
+mockk = "1.14.13"
 ktlint = "1.8.0"
 
 [libraries]
