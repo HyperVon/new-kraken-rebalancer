@@ -8,12 +8,21 @@ updates:
     open-pull-requests-limit: 5
     labels:
       - "dependencies"
-  # npm — root scan is no-op today (JS is Gradle-managed via kotlin-js-store/yarn.lock);
-  # kept for future root package.json, audit via Dependabot alerts and Yarn resolutions.
+  # Root developer tooling uses npm.
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+  # Gradle owns the Kotlin/JS dependencies and resolutions. Port manifest
+  # changes to Gradle, then run ./gradlew kotlinUpgradeYarnLock followed by
+  # node gradle/sync-kotlin-js-manifest.mjs. This entry enables security updates.
+  - package-ecosystem: "npm"
+    directory: "/kotlin-js-store"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 0
     labels:
       - "dependencies"
