@@ -30,6 +30,9 @@ jobs:
       - name: Build and Test with Gradle
         run: ./gradlew build
 
+      - name: Verify Kotlin/JS Dependabot manifest
+        run: node gradle/sync-kotlin-js-manifest.mjs --check
+
   markdown:
     name: Markdown Lint
     runs-on: ubuntu-latest

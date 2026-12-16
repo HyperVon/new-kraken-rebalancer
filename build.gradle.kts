@@ -88,15 +88,23 @@ rootProject.plugins.withType<YarnPlugin> {
         resolution("launch-editor", ">=2.14.2 <3.0.0")
         // Dependabot #199 — cross-realm credential-header filtering; patched in 1.16.2.
         resolution("follow-redirects", ">=1.16.2 <2.0.0")
-        // Dependabot #200 — Mocha's glob 10 permits traversal after cancellation.
-        resolution("**/mocha/glob", ">=14.0.2 <15.0.0")
+        // Mocha supports the modern glob API. Karma and rimraf still use the legacy callback API.
+        resolution("**/mocha/glob", ">=14.0.6 <15.0.0")
         // Dependabot #201 — glob pattern amplification; retain legacy callable APIs where needed.
-        resolution("**/mocha/minimatch", ">=11.0.1 <12.0.0")
-        resolution("**/karma-webpack/minimatch", ">=11.0.1 <12.0.0")
+        resolution("**/mocha/minimatch", ">=11.0.10 <12.0.0")
+        resolution("**/karma-webpack/minimatch", ">=11.0.10 <12.0.0")
         // Body-parser 2.4.0 requires qs ^6.16.1; keep the floor at the latest 6.16 patch.
         resolution("qs", ">=6.16.1 <7.0.0")
-        // Dependabot #143 — Engine.IO protocol revision mismatch DoS
-        resolution("engine.io", ">=6.6.10 <7.0.0")
+        resolution("engine.io", ">=6.6.13 <7.0.0")
+        resolution("ws", ">=8.23.0 <9.0.0")
+        resolution("cross-spawn", ">=7.1.1 <8.0.0")
+        resolution("http-proxy-middleware", ">=4.2.2 <5.0.0")
+        resolution("terser", ">=5.51.3 <6.0.0")
+        // Babel and Istanbul still expect semver 6; make-dir uses semver 7.
+        resolution("**/@babel/core/semver", ">=6.3.2 <7.0.0")
+        resolution("**/@babel/helper-compilation-targets/semver", ">=6.3.2 <7.0.0")
+        resolution("**/istanbul-lib-instrument/semver", ">=6.3.2 <7.0.0")
+        resolution("**/make-dir/semver", ">=7.8.6 <8.0.0")
         // Dependabot #144-#146 — recursion and quadratic-time expansion denial of service
         resolution("brace-expansion", ">=5.0.12 <6.0.0")
         // Dependabot #105 / GHSA-5p4m-2wfm-xmqj — quadratic CPU in !!omap resolution
