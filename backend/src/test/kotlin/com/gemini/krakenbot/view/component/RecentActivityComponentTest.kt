@@ -37,7 +37,7 @@ class RecentActivityComponentTest : StringSpec() {
 
             html shouldContain "id=\"dashboard-activity-search\""
             html shouldContain "Search activity"
-            html shouldContain "Asset, action or outcome"
+            html shouldContain "Asset, time, cycle ID…"
             html shouldContain "id=\"dashboard-activity-result-count\""
         }
 

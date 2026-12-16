@@ -267,6 +267,8 @@ internal fun mergeRecentActivityItems(
     return ActivityClassification.retain(sorted) { ActivityClassification.isProtected(it.outcome, it.actions) }
 }
 
+private const val CYCLE_ID_PREFIX_LENGTH = 8
+
 internal fun filterRecentActivityItems(
     items: List<RecentActivityItem>,
     filter: String,
@@ -284,11 +286,16 @@ internal fun filterRecentActivityItems(
         else -> items
     }
     val term = query.trim()
+    // Require the first UUID group to keep short asset symbols like ADA from matching unrelated cycles.
+    val searchId = term.length >= CYCLE_ID_PREFIX_LENGTH
+    val searchTime = ':' in term || '-' in term
     return filtered.filter { item ->
         term.isEmpty() || item.actions.any { it.contains(term, ignoreCase = true) } ||
             item.displayedActions.any { it.contains(term, ignoreCase = true) } ||
             activityOutcomeLabel(item.outcome).contains(term, ignoreCase = true) ||
-            item.outcome.orEmpty().contains(term, ignoreCase = true)
+            item.outcome.orEmpty().contains(term, ignoreCase = true) ||
+            (searchId && item.cycleId.startsWith(term, ignoreCase = true)) ||
+            (searchTime && activityLocalTime(item.occurredAt).contains(term))
     }
 }
 

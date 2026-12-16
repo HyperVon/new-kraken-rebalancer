@@ -92,6 +92,37 @@ class DashboardTest : StringSpec() {
             filterRecentActivityItems(items, "orders", "missing") shouldBe emptyList()
         }
 
+        "finds a retained cycle by ID before paging and respects the selected filter" {
+            resetRecentActivityClientState()
+            registerDashboardGlobals()
+            val id = "ada120ef-94be-4036-9029-611e55f9b23c"
+            val rows = (1..25).map { activity("newer-$it", it.toDouble()) } + activity(id, 0.0, "PROBLEM")
+            val root = activityDom("cycle-search", rows)
+            try {
+                restoreRecentActivityState()
+                root.querySelector("details[data-cycle-id='$id']") shouldBe null
+                val input = root.querySelector("#dashboard-activity-search") as HTMLInputElement
+                input.value = " ADA120EF "
+                input.dispatchEvent(Event("input", EventInit(bubbles = true)))
+                root.querySelector("details")?.getAttribute("data-cycle-id") shouldBe id
+                filterRecentActivityItems(rows, "problems", id).single().cycleId shouldBe id
+                filterRecentActivityItems(rows, "orders", id) shouldBe emptyList()
+                filterRecentActivityItems(rows, "all", "ADA") shouldBe emptyList()
+            } finally {
+                removeActivityDom(root)
+            }
+        }
+
+        "search matches the displayed local date and time without treating amounts as timestamps" {
+            val rows = listOf(
+                activity("early", Date(2026, 0, 7, 9, 41, 12).getTime()),
+                activity("late", Date(2026, 0, 8, 10, 41, 45).getTime()),
+            )
+            filterRecentActivityItems(rows, "all", "09:41").single().cycleId shouldBe "early"
+            filterRecentActivityItems(rows, "all", "2026-01-08").single().cycleId shouldBe "late"
+            filterRecentActivityItems(rows, "all", "41") shouldBe emptyList()
+        }
+
         "search and expansion survive swaps and reset with a new source" {
             resetRecentActivityClientState()
             registerDashboardGlobals()

@@ -3,7 +3,7 @@ RecentActivityText:
   SEARCH_ID: "dashboard-activity-search"
   RESULT_COUNT_ID: "dashboard-activity-result-count"
   SEARCH_LABEL: "Search activity"
-  SEARCH_PLACEHOLDER: "Asset, action or outcome"
+  SEARCH_PLACEHOLDER: "Asset, time, cycle ID…"
   RESULT_COUNT_ONE: "matching cycle"
   RESULT_COUNT_MANY: "matching cycles"
   GROUPS_ID: "dashboard-activity-groups"

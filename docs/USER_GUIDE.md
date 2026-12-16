@@ -145,8 +145,11 @@ Live Trading mode.
   timestamps. Use **Show older** to page through up to 120 routine cycles and
   120 order or problem cycles retained in memory. Routine cycles cannot evict
   order or problem cycles. Use **All**, **Orders**, or **Problems** together with
-  **Search activity** to find an asset, action, or outcome; the count shows matching
-  cycles. Activity clears on restart or when simulation mode or credential scope
+  **Search activity** to find an asset, action, or outcome. To locate a specific
+  cycle, enter its displayed local date or time (for example, `2026-01-08` or
+  `09:41`), or paste the cycle ID or its first eight characters. Search covers
+  all retained cycles, including those behind **Show older**. Activity clears
+  on restart or when simulation mode or credential scope
   changes. Failed cycles without a portfolio snapshot remain visible:
   - Red **SELL** / green **BUY** — orders with USD to 2 decimals
 
