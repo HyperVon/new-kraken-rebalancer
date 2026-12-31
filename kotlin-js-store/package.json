@@ -32,7 +32,7 @@
     "**/istanbul-lib-instrument/semver": ">=6.3.2 <7.0.0",
     "**/make-dir/semver": ">=7.8.6 <8.0.0",
     "brace-expansion": ">=5.0.12 <6.0.0",
-    "js-yaml": ">=4.3.2 <5.0.0",
+    "js-yaml": ">=4.3.3 <5.0.0",
     "shell-quote": ">=1.11.0 <2.0.0",
     "source-map-js": ">=1.2.2 <2.0.0",
     "proxy-addr": ">=2.0.8 <3.0.0",
